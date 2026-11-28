@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Checkout</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Mini Checkout</h1>
+      <p class="subtitle">Select products, review your cart, and place your order.</p>
+    </header>
+
+    <main class="checkout-layout">
+      <section class="card" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">Products</h2>
+        <ul id="product-list" class="product-list"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="cart-heading">
+        <h2 id="cart-heading">Shopping Cart</h2>
+        <div id="cart-container"></div>
+        <p class="order-total" aria-live="polite">
+          Order Total: <strong id="order-total">$0.00</strong>
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="checkout-heading">
+        <h2 id="checkout-heading">Customer Details</h2>
+        <form id="checkout-form" novalidate>
+          <div class="form-field">
+            <label for="customer-name">Customer Name</label>
+            <input
+              id="customer-name"
+              name="customerName"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="Enter your full name"
+            />
+          </div>
+
+          <p id="checkout-error" class="error-message" role="alert" hidden></p>
+
+          <button type="submit" id="place-order-btn" class="primary-button">
+            Place Order
+          </button>
+        </form>
+      </section>
+
+      <section
+        id="order-confirmation"
+        class="card confirmation-card"
+        aria-labelledby="confirmation-heading"
+        aria-live="polite"
+        hidden
+      >
+        <h2 id="confirmation-heading">Order Confirmed</h2>
+        <div id="confirmation-details"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
